@@ -1,0 +1,310 @@
+/**
+ * StudySync Quiz Center - Mock Data & Data Models
+ * This file contains mock data for quizzes, questions, and past attempts.
+ * It is separated from components so it can easily be replaced with backend API calls.
+ */
+
+export const INITIAL_QUIZZES = [
+  {
+    id: 'quiz-dsa-101',
+    title: 'Data Structures & Algorithms Fundamentals',
+    subject: 'Data Structures',
+    difficulty: 'Medium',
+    durationMinutes: 10,
+    questionsCount: 5,
+    description: 'Test your understanding of Arrays, Linked Lists, Trees, Stacks, and Algorithm Big-O complexities.',
+    subjectColor: 'blue',
+    icon: 'Layers',
+    questions: [
+      {
+        id: 'q1',
+        questionText: 'What is the worst-case time complexity of searching for an element in an unsorted Singly Linked List of n elements?',
+        options: ['O(1)', 'O(log n)', 'O(n)', 'O(n²)'],
+        correctIndex: 2,
+        explanation: 'In an unsorted Singly Linked List, you must traverse node-by-node from the head to the tail, requiring O(n) comparisons in the worst case.',
+      },
+      {
+        id: 'q2',
+        questionText: 'Which data structure follows the LIFO (Last In, First Out) principle?',
+        options: ['Queue', 'Stack', 'Binary Tree', 'Priority Queue'],
+        correctIndex: 1,
+        explanation: 'A Stack strictly enforces Last-In, First-Out (LIFO) semantics, where elements are inserted and removed from the same end (top).',
+      },
+      {
+        id: 'q3',
+        questionText: 'Consider the following binary search tree (BST) property. Which statement is always true for every node X?',
+        options: [
+          'Left subtree keys are greater than X.key',
+          'Left subtree keys are less than or equal to X.key, and right subtree keys are greater than X.key',
+          'Right subtree keys are strictly less than X.key',
+          'Both subtrees have the exact same depth'
+        ],
+        correctIndex: 1,
+        explanation: 'By standard BST definition, all values in the left subtree must be less than (or equal to) the root, and all values in the right subtree must be greater than the root.',
+      },
+      {
+        id: 'q4',
+        questionText: 'What is the best-case time complexity of standard Merge Sort algorithm?',
+        options: ['O(n log n)', 'O(n)', 'O(1)', 'O(log n)'],
+        correctIndex: 0,
+        explanation: 'Merge Sort always recursively splits the array in half (log n levels) and performs O(n) merging work per level, giving O(n log n) in all cases (best, average, and worst).',
+      },
+      {
+        id: 'q5',
+        questionText: 'Which collision resolution technique in hash tables stores collided elements in linked lists outside the hash table buckets?',
+        options: ['Linear Probing', 'Quadratic Probing', 'Separate Chaining', 'Double Hashing'],
+        correctIndex: 2,
+        explanation: 'Separate Chaining resolves collisions by creating a linked list (or dynamic list) for each bucket, appending all conflicting keys to that bucket’s list.',
+      },
+    ],
+  },
+  {
+    id: 'quiz-os-201',
+    title: 'Operating Systems & Process Management',
+    subject: 'Operating Systems',
+    difficulty: 'Hard',
+    durationMinutes: 12,
+    questionsCount: 5,
+    description: 'Deep dive into CPU scheduling, virtual memory, race conditions, semaphores, and deadlock prevention.',
+    subjectColor: 'purple',
+    icon: 'Cpu',
+    questions: [
+      {
+        id: 'os1',
+        questionText: 'Which of the following is NOT one of the four necessary Coffman conditions for a deadlock to occur?',
+        options: ['Mutual Exclusion', 'Hold and Wait', 'Preemption Allowed', 'Circular Wait'],
+        correctIndex: 2,
+        explanation: 'The deadlock condition is "No Preemption" (resources cannot be forcibly taken). If preemption is allowed, deadlocks cannot occur.',
+      },
+      {
+        id: 'os2',
+        questionText: 'What happens during a context switch in a modern preemptive multitasking operating system?',
+        options: [
+          'The entire operating system kernel is reloaded into ROM',
+          'The CPU state and registers of the active process are saved, and the state of the next scheduled process is restored',
+          'All cache memory and hard drives are cleared and formatted',
+          'Only user passwords and network sockets are refreshed'
+        ],
+        correctIndex: 1,
+        explanation: 'A context switch saves the program counter, CPU registers, and state of the preempted process into its PCB and restores another process from its PCB.',
+      },
+      {
+        id: 'os3',
+        questionText: 'What is the primary cause of "Thrashing" in a virtual memory system?',
+        options: [
+          'The CPU clock speed is overheating',
+          'A process spends more time swapping pages in and out of disk than executing instructions',
+          'Too many users are sending network packets concurrently',
+          'The file system partition is 100% full'
+        ],
+        correctIndex: 1,
+        explanation: 'Thrashing occurs when the total working set exceeds physical RAM, forcing the operating system to continuously page fault and swap pages between RAM and disk.',
+      },
+      {
+        id: 'os4',
+        questionText: 'Which CPU scheduling algorithm gives the theoretical minimum average waiting time for a given set of processes?',
+        options: ['First Come First Served (FCFS)', 'Round Robin (RR)', 'Shortest Job First (SJF)', 'Priority Scheduling'],
+        correctIndex: 2,
+        explanation: 'Shortest Job First (SJF) is mathematically optimal because scheduling shorter burst times first minimizes the cumulative waiting time of remaining jobs.',
+      },
+      {
+        id: 'os5',
+        questionText: 'What is an atomic instruction provided by hardware to implement critical section synchronization primitives (like spinlocks)?',
+        options: ['Test-and-Set', 'DMA Transfer', 'Interrupt Vectoring', 'Page Table Walk'],
+        correctIndex: 0,
+        explanation: 'Test-and-Set (or Compare-and-Swap) is an atomic CPU instruction that tests and modifies the memory location in an indivisible step, preventing race conditions.',
+      },
+    ],
+  },
+  {
+    id: 'quiz-db-301',
+    title: 'Database Management Systems & SQL Mastery',
+    subject: 'Database',
+    difficulty: 'Easy',
+    durationMinutes: 8,
+    questionsCount: 5,
+    description: 'Relational algebra, normal forms (1NF, 2NF, 3NF, BCNF), indexing, and ACID transaction properties.',
+    subjectColor: 'emerald',
+    icon: 'Database',
+    questions: [
+      {
+        id: 'db1',
+        questionText: 'What does the "I" in ACID properties of relational database transactions represent?',
+        options: ['Integrity', 'Isolation', 'Indexing', 'Iteration'],
+        correctIndex: 1,
+        explanation: 'ACID stands for Atomicity, Consistency, Isolation, and Durability. Isolation guarantees concurrent transactions execute without interfering with one another.',
+      },
+      {
+        id: 'db2',
+        questionText: 'Which normal form eliminates partial functional dependencies on a composite primary key?',
+        options: ['First Normal Form (1NF)', 'Second Normal Form (2NF)', 'Third Normal Form (3NF)', 'Boyce-Codd Normal Form (BCNF)'],
+        correctIndex: 1,
+        explanation: 'A relation is in 2NF if it is in 1NF and no non-prime attribute is functionally dependent on a proper subset of any candidate key (no partial dependencies).',
+      },
+      {
+        id: 'db3',
+        questionText: 'Which SQL clause is used to filter records resulting from an aggregate function (e.g. COUNT or SUM)?',
+        options: ['WHERE', 'HAVING', 'GROUP BY', 'ORDER BY'],
+        correctIndex: 1,
+        explanation: 'WHERE filters individual table rows before aggregation, whereas HAVING filters aggregated groups after GROUP BY computation.',
+      },
+      {
+        id: 'db4',
+        questionText: 'What type of index organizes data on disk in the physical order of the indexed key column?',
+        options: ['Clustered Index', 'Non-Clustered Index', 'Bitmap Index', 'Hash Index'],
+        correctIndex: 0,
+        explanation: 'A Clustered Index determines the actual physical sorted order of table rows on disk. Hence, each table can have only one clustered index (usually on the primary key).',
+      },
+      {
+        id: 'db5',
+        questionText: 'Which relational algebra operation combines rows from two relations based on matching values in common attributes?',
+        options: ['Cartesian Product', 'Natural Join', 'Projection', 'Selection'],
+        correctIndex: 1,
+        explanation: 'Natural Join equates all attributes having identical names in both relations and eliminates duplicate columns.',
+      },
+    ],
+  },
+  {
+    id: 'quiz-cn-401',
+    title: 'Computer Networks & Internet Protocols',
+    subject: 'Computer Networks',
+    difficulty: 'Medium',
+    durationMinutes: 10,
+    questionsCount: 5,
+    description: 'OSI 7-layer model, TCP/IP stack, routing protocols, subnetting, DNS, and HTTP/HTTPS architecture.',
+    subjectColor: 'amber',
+    icon: 'Network',
+    questions: [
+      {
+        id: 'cn1',
+        questionText: 'At which layer of the OSI model does the Transport Layer Security (TLS/SSL) protocol primarily operate?',
+        options: ['Network Layer', 'Transport/Session Layer', 'Physical Layer', 'Data Link Layer'],
+        correctIndex: 1,
+        explanation: 'TLS typically sits above the Transport Layer (TCP) and below the Application Layer (HTTP), commonly categorized at the Session/Presentation boundary in the OSI model.',
+      },
+      {
+        id: 'cn2',
+        questionText: 'How many packets are exchanged in a standard TCP connection establishment handshake?',
+        options: ['2 packets (SYN, ACK)', '3 packets (SYN, SYN-ACK, ACK)', '4 packets (SYN, ACK, FIN, ACK)', '1 packet (SYN)'],
+        correctIndex: 1,
+        explanation: 'TCP uses a 3-way handshake: Client sends SYN, Server responds with SYN-ACK, and Client completes connection with ACK.',
+      },
+      {
+        id: 'cn3',
+        questionText: 'What is the default subnet mask for an IPv4 Class C network in standard notation?',
+        options: ['255.0.0.0 (/8)', '255.255.0.0 (/16)', '255.255.255.0 (/24)', '255.255.255.255 (/32)'],
+        correctIndex: 2,
+        explanation: 'Class C networks allocate 24 bits for the network identifier and 8 bits for host addresses, represented by subnet mask 255.255.255.0.',
+      },
+      {
+        id: 'cn4',
+        questionText: 'Which protocol is responsible for resolving a known IP address to a local physical MAC hardware address?',
+        options: ['DNS', 'DHCP', 'ARP', 'ICMP'],
+        correctIndex: 2,
+        explanation: 'ARP (Address Resolution Protocol) broadcasts a query across the local link layer network to determine the MAC address associated with an IP address.',
+      },
+      {
+        id: 'cn5',
+        questionText: 'What transport protocol does standard DNS predominantly use for standard name-resolution queries?',
+        options: ['UDP port 53', 'TCP port 80', 'ICMP port 21', 'BGP port 179'],
+        correctIndex: 0,
+        explanation: 'Standard DNS queries and responses use UDP on port 53 for speed and minimal overhead (TCP port 53 is used for large zone transfers).',
+      },
+    ],
+  },
+  {
+    id: 'quiz-math-501',
+    title: 'Discrete Mathematics & Graph Theory',
+    subject: 'Mathematics',
+    difficulty: 'Hard',
+    durationMinutes: 15,
+    questionsCount: 5,
+    description: 'Propositional logic, combinatorics, set theory, recurrence relations, and graph isomorphism.',
+    subjectColor: 'rose',
+    icon: 'Binary',
+    questions: [
+      {
+        id: 'm1',
+        questionText: 'What is the total number of edges in a complete undirected graph K_n with n vertices?',
+        options: ['n(n - 1)', 'n(n - 1) / 2', '2^n', 'n! / 2'],
+        correctIndex: 1,
+        explanation: 'Each of the n vertices connects to (n - 1) other vertices. Since each undirected edge is counted twice, the total number of edges is n(n - 1) / 2.',
+      },
+      {
+        id: 'm2',
+        questionText: 'Which rule states that if k + 1 objects are distributed among k containers, at least one container must contain two or more objects?',
+        options: ['Bayes Theorem', 'Pigeonhole Principle', 'Inclusion-Exclusion Principle', 'Handshaking Lemma'],
+        correctIndex: 1,
+        explanation: 'The Pigeonhole Principle states that if n items are put into m containers, with n > m, then at least one container must contain more than one item.',
+      },
+      {
+        id: 'm3',
+        questionText: 'What is the sum of degrees of all vertices in an undirected graph with E edges?',
+        options: ['E', '2E', 'E²', 'E / 2'],
+        correctIndex: 1,
+        explanation: 'By Euler’s Handshaking Lemma, each edge contributes 1 to the degree of its two endpoints, making the total sum of all vertex degrees exactly 2E.',
+      },
+      {
+        id: 'm4',
+        questionText: 'In propositional logic, what is the contrapositive of the conditional implication (P → Q)?',
+        options: ['Q → P', '¬P → ¬Q', '¬Q → ¬P', 'P ∧ ¬Q'],
+        correctIndex: 2,
+        explanation: 'The contrapositive of (P → Q) is (¬Q → ¬P), and it is logically equivalent to the original proposition.',
+      },
+      {
+        id: 'm5',
+        questionText: 'What is the solution to the Fibonacci recurrence relation base case F(0) = 0, F(1) = 1, F(n) = F(n-1) + F(n-2) for F(6)?',
+        options: ['5', '8', '13', '21'],
+        correctIndex: 1,
+        explanation: 'The Fibonacci sequence is: F(0)=0, F(1)=1, F(2)=1, F(3)=2, F(4)=3, F(5)=5, F(6)=8.',
+      },
+    ],
+  },
+];
+
+export const INITIAL_ATTEMPTS = [
+  {
+    attemptId: 'att-demo-001',
+    quizId: 'quiz-dsa-101',
+    quizTitle: 'Data Structures & Algorithms Fundamentals',
+    subject: 'Data Structures',
+    difficulty: 'Medium',
+    score: 80,
+    totalQuestions: 5,
+    correctCount: 4,
+    incorrectCount: 1,
+    unansweredCount: 0,
+    timeSpentSeconds: 320,
+    completedAt: '2026-10-18T14:30:00.000Z',
+    answers: {
+      q1: 2, // Correct
+      q2: 1, // Correct
+      q3: 1, // Correct
+      q4: 1, // Wrong (picked O(n), correct is O(n log n))
+      q5: 2, // Correct
+    },
+    markedForReview: ['q4'],
+  },
+  {
+    attemptId: 'att-demo-002',
+    quizId: 'quiz-db-301',
+    quizTitle: 'Database Management Systems & SQL Mastery',
+    subject: 'Database',
+    difficulty: 'Easy',
+    score: 100,
+    totalQuestions: 5,
+    correctCount: 5,
+    incorrectCount: 0,
+    unansweredCount: 0,
+    timeSpentSeconds: 245,
+    completedAt: '2026-10-19T10:15:00.000Z',
+    answers: {
+      db1: 1,
+      db2: 1,
+      db3: 1,
+      db4: 0,
+      db5: 1,
+    },
+    markedForReview: [],
+  },
+];
